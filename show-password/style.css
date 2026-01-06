@@ -1,14 +1,63 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Arial;
-    background: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
 }
 
 .login-box {
-    background: white;
-    padding: 25px;
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 16px;
+    width: 320px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Password container */
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding: 12px 40px 12px 12px; /* space for eye icon */
+    font-size: 16px;
     border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.password-container input:focus {
+    border-color:  #43cea2;
+}
+
+/* Eye icon */
+.password-container i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #555;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.password-container i:hover {
+    color: #36b08b;
 }

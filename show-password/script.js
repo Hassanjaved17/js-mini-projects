@@ -1,6 +1,14 @@
 const passwordInput = document.getElementById("password");
-const toggle = document.getElementById("toggle");
+const toggleEye = document.getElementById("toggleEye");
 
-toggle.addEventListener("change", () => {
-    passwordInput.type = toggle.checked ? "text" : "password";
+toggleEye.addEventListener("click", () => {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleEye.classList.remove("fa-eye");
+        toggleEye.classList.add("fa-eye-slash");
+    } else {
+        passwordInput.type = "password";
+        toggleEye.classList.remove("fa-eye-slash");
+        toggleEye.classList.add("fa-eye");
+    }
 });
