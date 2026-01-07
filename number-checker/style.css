@@ -5,96 +5,374 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #43cea2, #185a9d);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    position: relative;
 }
 
-
+/* Back Button */
 .back-btn {
     position: absolute;
     top: 20px;
     left: 20px;
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
     color: #185a9d;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: 0.3s;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10;
 }
 
 .back-btn:hover {
     background: white;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
+.back-btn:active {
+    transform: translateY(-1px);
+}
 
+/* Main Box */
 .box {
     background: #ffffff;
-    padding: 30px;
-    border-radius: 16px;
+    padding: 45px 40px;
+    border-radius: 20px;
     width: 100%;
-    max-width: 360px;
+    max-width: 420px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: slideIn 0.6s ease-out;
 }
 
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Title */
 .box h2 {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     color: #333;
-    font-size: 1.6rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
+/* Input Field */
 .box input {
     width: 100%;
-    padding: 12px;
+    padding: 16px;
     font-size: 1rem;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    margin-bottom: 18px;
     outline: none;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
 }
 
 .box input:focus {
     border-color: #43cea2;
-}
-
-.box button {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    background: #43cea2;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.box button:hover {
-    background: #36b08b;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(67, 206, 162, 0.1);
     transform: translateY(-2px);
 }
 
+.box input::placeholder {
+    color: #aaa;
+}
+
+/* Remove number input arrows */
+.box input::-webkit-outer-spin-button,
+.box input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.box input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Button */
+.box button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #43cea2, #36b08b);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 206, 162, 0.3);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.box button:hover {
+    background: linear-gradient(135deg, #36b08b, #2a8f73);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(67, 206, 162, 0.4);
+}
+
+.box button:active {
+    transform: translateY(-1px);
+}
+
+/* Result Display */
 #result {
-    margin-top: 18px;
-    font-size: 1rem;
-    font-weight: 500;
+    margin-top: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
     color: #333;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+#result:not(:empty) {
+    background: linear-gradient(135deg, #e8f5f1, #d4ede4);
+    border: 2px solid #43cea2;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Result Colors */
+#result.odd {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-color: #ff9800;
+    color: #e65100;
+}
+
+#result.even {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-color: #2196f3;
+    color: #0d47a1;
+}
+
+#result.prime {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    border-color: #9c27b0;
+    color: #4a148c;
+}
+
+#result.error {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    border-color: #f44336;
+    color: #c62828;
 }
 
 
+   /* RESPONSIVE BREAKPOINTS */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .box {
+        padding: 40px 35px;
+        max-width: 380px;
+    }
+
+    .box h2 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .box input {
+        padding: 15px;
+        font-size: 0.98rem;
+        margin-bottom: 16px;
+    }
+
+    .box button {
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    #result {
+        font-size: 1.05rem;
+        min-height: 55px;
+        padding: 12px;
+    }
+}
+
+/* Mobile (480px and below) */
 @media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .back-btn {
+        top: 15px;
+        left: 15px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+
+    .box {
+        padding: 35px 30px;
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .box h2 {
+        font-size: 1.6rem;
+        margin-bottom: 22px;
+    }
+
+    .box input {
+        padding: 14px;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        border-radius: 10px;
+    }
+
+    .box button {
+        padding: 14px;
+        font-size: 0.95rem;
+        border-radius: 10px;
+    }
+
+    #result {
+        font-size: 1rem;
+        min-height: 50px;
+        padding: 12px;
+        margin-top: 20px;
+    }
+}
+
+/* Small Mobile (360px and below) */
+@media (max-width: 360px) {
+    .back-btn {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
+
+    .box {
+        padding: 30px 25px;
+    }
+
     .box h2 {
         font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .box input {
+        padding: 13px;
+        font-size: 0.9rem;
+    }
+
+    .box button {
+        padding: 13px;
+        font-size: 0.9rem;
     }
 
     #result {
         font-size: 0.95rem;
+        min-height: 45px;
+        padding: 10px;
+    }
+}
+
+/* Extra Small Mobile (320px) */
+@media (max-width: 320px) {
+    .box {
+        padding: 25px 20px;
+    }
+
+    .box h2 {
+        font-size: 1.3rem;
+    }
+
+    .box input {
+        padding: 12px;
+        font-size: 0.88rem;
+    }
+
+    .box button {
+        padding: 12px;
+        font-size: 0.88rem;
+    }
+
+    #result {
+        font-size: 0.9rem;
+        min-height: 40px;
+    }
+}
+
+/* Landscape Orientation (Mobile) */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 10px;
+    }
+
+    .back-btn {
+        top: 10px;
+        left: 10px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .box {
+        padding: 25px 30px;
+    }
+
+    .box h2 {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+    }
+
+    .box input {
+        padding: 12px;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+
+    .box button {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    #result {
+        font-size: 0.9rem;
+        min-height: 40px;
+        margin-top: 15px;
     }
 }

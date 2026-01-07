@@ -3,67 +3,135 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JS Mini Projects - Assignment</title>
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #43cea2, #185a9d);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 0;
             padding: 20px;
         }
 
-
         .box {
             background: #ffffff;
-            padding: 30px;
-            border-radius: 16px;
+            padding: 40px 35px;
+            border-radius: 20px;
             text-align: center;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
             width: 100%;
-            max-width: 380px;
+            max-width: 450px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         h2 {
-            margin-bottom: 22px;
+            margin-bottom: 30px;
             color: #333;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
+            font-weight: 600;
         }
-
 
         a {
             display: block;
-            margin: 12px 0;
-            padding: 14px;
-            background: #43cea2;
+            margin: 15px 0;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #43cea2, #36b08b);
             color: white;
             text-decoration: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-weight: 500;
+            font-size: 1rem;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 206, 162, 0.3);
         }
 
         a:hover {
-            background: #36b08b;
-            transform: translateY(-2px);
+            background: linear-gradient(135deg, #36b08b, #2a8f73);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 206, 162, 0.4);
         }
 
+        a:active {
+            transform: translateY(-1px);
+        }
 
+        /* Tablet (768px and below) */
+        @media (max-width: 768px) {
+            .box {
+                padding: 35px 30px;
+                max-width: 400px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+            }
+
+            a {
+                padding: 15px 18px;
+                font-size: 0.98rem;
+                margin: 12px 0;
+            }
+        }
+
+        /* Mobile (480px and below) */
         @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .box {
+                padding: 30px 25px;
+                border-radius: 16px;
+            }
+
             h2 {
                 font-size: 1.4rem;
+                margin-bottom: 20px;
             }
 
             a {
                 font-size: 0.95rem;
-                padding: 12px;
+                padding: 14px 16px;
+                margin: 10px 0;
+                border-radius: 10px;
+            }
+        }
+
+        /* Small Mobile (360px and below) */
+        @media (max-width: 360px) {
+            .box {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+                margin-bottom: 18px;
+            }
+
+            a {
+                font-size: 0.9rem;
+                padding: 12px 14px;
             }
         }
     </style>

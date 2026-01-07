@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Show Password</title>
     <!-- Font Awesome cdn -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a href="javascript:history.back()" class="back-btn">← Back</a>
 
-<div class="login-box">
-    <h2>Login</h2>
-    <div class="password-container">
-        <input type="password" id="password" placeholder="Enter password">
-        <i class="fa-solid fa-eye" id="toggleEye"></i>
+<body>
+
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <div class="login-box">
+        <h2>Login</h2>
+        <div class="password-container">
+            <input type="password" id="password" placeholder="Enter password">
+            <i class="fa-solid fa-eye" id="toggleEye"></i>
+        </div>
+
+        <button class="submit-btn">Login</button>
     </div>
 
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
