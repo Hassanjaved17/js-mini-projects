@@ -5,45 +5,66 @@
     <meta charset="UTF-8">
     <title>JS Mini Projects - Assignment</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, sans-serif;
-         background: linear-gradient(135deg, #43cea2, #185a9d);
-            height: 100vh;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 0;
+            padding: 20px;
         }
+
 
         .box {
             background: #ffffff;
-            padding: 35px 40px;
-            border-radius: 14px;
+            padding: 30px;
+            border-radius: 16px;
             text-align: center;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-            width: 320px;
+            width: 100%;
+            max-width: 380px;
         }
 
         h2 {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             color: #333;
+            font-size: 1.6rem;
         }
+
 
         a {
             display: block;
             margin: 12px 0;
-            padding: 12px;
+            padding: 14px;
             background: #43cea2;
             color: white;
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 500;
             transition: all 0.3s ease;
         }
 
         a:hover {
-          background: #36b08b;
+            background: #36b08b;
             transform: translateY(-2px);
+        }
+
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            a {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
         }
     </style>
 </head>

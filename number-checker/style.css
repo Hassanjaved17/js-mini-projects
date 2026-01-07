@@ -7,17 +7,39 @@
 body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     background: linear-gradient(135deg, #43cea2, #185a9d);
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
+
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #185a9d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
 
 .box {
     background: #ffffff;
-    padding: 35px 40px;
+    padding: 30px;
     border-radius: 16px;
-    width: 320px;
+    width: 100%;
+    max-width: 360px;
     text-align: center;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
@@ -25,12 +47,13 @@ body {
 .box h2 {
     margin-bottom: 20px;
     color: #333;
+    font-size: 1.6rem;
 }
 
 .box input {
     width: 100%;
     padding: 12px;
-    font-size: 16px;
+    font-size: 1rem;
     border-radius: 8px;
     border: 1px solid #ccc;
     margin-bottom: 15px;
@@ -44,11 +67,11 @@ body {
 .box button {
     width: 100%;
     padding: 12px;
-    font-size: 16px;
+    font-size: 1rem;
     background: #43cea2;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -60,8 +83,18 @@ body {
 
 #result {
     margin-top: 18px;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
     color: #333;
 }
- 
+
+
+@media (max-width: 480px) {
+    .box h2 {
+        font-size: 1.4rem;
+    }
+
+    #result {
+        font-size: 0.95rem;
+    }
+}

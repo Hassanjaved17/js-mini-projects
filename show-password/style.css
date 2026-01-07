@@ -7,17 +7,38 @@
 body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     background: linear-gradient(135deg, #43cea2, #185a9d);
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+}
+
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #185a9d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: white;
+    transform: translateY(-2px);
 }
 
 .login-box {
     background: #ffffff;
-    padding: 35px 40px;
+    padding: 30px;
     border-radius: 16px;
-    width: 320px;
+    width: 100%;
+    max-width: 360px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
     text-align: center;
 }
@@ -25,9 +46,9 @@ body {
 .login-box h2 {
     margin-bottom: 20px;
     color: #333;
+    font-size: 1.6rem;
 }
 
-/* Password container */
 .password-container {
     position: relative;
     width: 100%;
@@ -35,18 +56,18 @@ body {
 
 .password-container input {
     width: 100%;
-    padding: 12px 40px 12px 12px; /* space for eye icon */
-    font-size: 16px;
+    padding: 12px 42px 12px 12px;
+    font-size: 1rem;
     border-radius: 8px;
     border: 1px solid #ccc;
     outline: none;
 }
 
 .password-container input:focus {
-    border-color:  #43cea2;
+    border-color: #43cea2;
 }
 
-/* Eye icon */
+
 .password-container i {
     position: absolute;
     right: 12px;
@@ -54,10 +75,16 @@ body {
     transform: translateY(-50%);
     cursor: pointer;
     color: #555;
-    font-size: 18px;
+    font-size: 1.1rem;
     transition: color 0.3s;
 }
 
 .password-container i:hover {
     color: #36b08b;
+}
+
+@media (max-width: 480px) {
+    .login-box h2 {
+        font-size: 1.4rem;
+    }
 }
